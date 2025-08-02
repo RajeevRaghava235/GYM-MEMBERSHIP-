@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitFlow - Gym Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-dumbbell brand-icon"></i>
+                <span class="brand-text">FitFlow</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active" data-page="home">Home</a>
+                <a href="#classes" class="nav-link" data-page="classes">Classes</a>
+                <a href="#membership" class="nav-link" data-page="membership">Membership</a>
+                <a href="#equipment" class="nav-link" data-page="equipment">Equipment</a>
+                <a href="#mobile-features" class="nav-link" data-page="mobile-features">Mobile App</a>
+                <a href="#dashboard" class="nav-link admin-only" data-page="dashboard" style="display: none;">Dashboard</a>
+                <a href="#member-dashboard" class="nav-link member-only" data-page="member-dashboard" style="display: none;">My Dashboard</a>
+            </div>
+            <div class="nav-auth">
+                <button class="btn btn-outline" id="login-btn">Login</button>
+                <button class="btn btn-primary" id="register-btn">Register</button>
+                <div class="user-menu" id="user-menu" style="display: none;">
+                    <button class="btn btn-ghost" id="profile-btn">
+                        <i class="fas fa-user"></i>
+                        <span id="user-name">User</span>
+                    </button>
+                    <button class="btn btn-ghost" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div class="page active" id="home-page">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Transform Your Body, <span class="highlight">Transform Your Life</span></h1>
+                    <p class="hero-subtitle">Join FitFlow and experience the ultimate fitness journey with our state-of-the-art equipment, expert trainers, and supportive community.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-large" id="hero-join-btn">Join Now</button>
+                        <button class="btn btn-outline btn-large" id="hero-classes-btn">View Classes</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3>Health Tracking</h3>
+                        <p>Monitor your progress with advanced analytics</p>
+                    </div>
+                    <div class="hero-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Expert Trainers</h3>
+                        <p>Learn from certified fitness professionals</p>
+                    </div>
+                    <div class="hero-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Flexible Schedule</h3>
+                        <p>Classes available 24/7 to fit your lifestyle</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features">
+                <div class="container">
+                    <h2>Why Choose FitFlow?</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-dumbbell"></i>
+                            </div>
+                            <h3>Premium Equipment</h3>
+                            <p>State-of-the-art fitness equipment from leading manufacturers, regularly maintained and updated.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <h3>Flexible Booking</h3>
+                            <p>Book classes and equipment with ease through our intuitive online booking system.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>Mobile App</h3>
+                            <p>Access your fitness journey on the go with our comprehensive mobile application.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Classes Page -->
+        <div class="page" id="classes-page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Fitness Classes</h1>
+                    <p>Discover our wide range of fitness classes designed for all levels</p>
+                </div>
+                
+                <div class="classes-filters">
+                    <button class="filter-btn active" data-filter="all">All Classes</button>
+                    <button class="filter-btn" data-filter="today">Today</button>
+                    <button class="filter-btn" data-filter="tomorrow">Tomorrow</button>
+                </div>
+
+                <div class="classes-grid" id="classes-grid">
+                    <!-- Classes will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Membership Page -->
+        <div class="page" id="membership-page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Membership Plans</h1>
+                    <p>Choose the perfect plan for your fitness journey</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>Basic</h3>
+                            <div class="price">
+                                <span class="currency">$</span>
+                                <span class="amount">29.99</span>
+                                <span class="period">/month</span>
+                            </div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> Access to gym equipment</li>
+                            <li><i class="fas fa-check"></i> Basic facilities</li>
+                            <li><i class="fas fa-check"></i> Locker room access</li>
+                            <li><i class="fas fa-check"></i> Free WiFi</li>
+                            <li><i class="fas fa-check"></i> Basic fitness assessment</li>
+                        </ul>
+                        <button class="btn btn-outline btn-full" data-plan="basic" id="choose-basic">Choose Basic</button>
+                    </div>
+
+                    <div class="pricing-card featured">
+                        <div class="pricing-badge">Most Popular</div>
+                        <div class="pricing-header">
+                            <h3>Premium</h3>
+                            <div class="price">
+                                <span class="currency">$</span>
+                                <span class="amount">49.99</span>
+                                <span class="period">/month</span>
+                            </div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> Everything in Basic</li>
+                            <li><i class="fas fa-check"></i> Group fitness classes</li>
+                            <li><i class="fas fa-check"></i> Nutrition consultation</li>
+                            <li><i class="fas fa-check"></i> Guest passes (2/month)</li>
+                            <li><i class="fas fa-check"></i> Priority equipment access</li>
+                            <li><i class="fas fa-check"></i> Fitness tracking app</li>
+                        </ul>
+                        <button class="btn btn-primary btn-full" data-plan="premium" id="choose-premium">Choose Premium</button>
+                    </div>
+
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>VIP</h3>
+                            <div class="price">
+                                <span class="currency">$</span>
+                                <span class="amount">79.99</span>
+                                <span class="period">/month</span>
+                            </div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> Everything in Premium</li>
+                            <li><i class="fas fa-check"></i> Personal training sessions</li>
+                            <li><i class="fas fa-check"></i> Priority booking</li>
+                            <li><i class="fas fa-check"></i> Unlimited guest passes</li>
+                            <li><i class="fas fa-check"></i> Exclusive VIP lounge</li>
+                            <li><i class="fas fa-check"></i> Towel service</li>
+                            <li><i class="fas fa-check"></i> Massage therapy discount</li>
+                        </ul>
+                        <button class="btn btn-outline btn-full" data-plan="vip" id="choose-vip">Choose VIP</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page (Admin Only) -->
+        <div class="page" id="dashboard-page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Admin Dashboard</h1>
+                    <p>Manage your gym operations and track performance</p>
+                </div>
+
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-members">0</h3>
+                            <p>Total Members</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-classes">0</h3>
+                            <p>Active Classes</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-bookings">0</h3>
+                            <p>Total Bookings</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-revenue">$0</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-sections">
+                    <div class="dashboard-section">
+                        <h2>Recent Members</h2>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Membership</th>
+                                        <th>Status</th>
+                                        <th>Joined</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-members">
+                                    <!-- Data will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <h2>Class Popularity</h2>
+                        <div class="chart-container">
+                            <canvas id="class-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Member Dashboard Page -->
+        <div class="page" id="member-dashboard-page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>My Dashboard</h1>
+                    <p>Track your fitness journey and manage your bookings</p>
+                </div>
+
+                <div class="member-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="my-bookings-count">0</h3>
+                            <p>My Bookings</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="membership-days">0</h3>
+                            <p>Days Remaining</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="workout-streak">0</h3>
+                            <p>Workout Streak</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="member-sections">
+                    <div class="member-section">
+                        <h2>My Bookings</h2>
+                        <div class="schedule-container">
+                            <div class="schedule-filters">
+                                <button class="filter-btn active" data-filter="upcoming">Upcoming</button>
+                                <button class="filter-btn" data-filter="past">Past</button>
+                                <button class="filter-btn" data-filter="all">All</button>
+                            </div>
+                            <div class="schedule-list" id="my-schedule-list">
+                                <!-- Schedule items will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="member-section">
+                        <h2>Attendance System</h2>
+                        <div class="attendance-controls">
+                            <button class="btn btn-primary" id="mark-attendance-btn">
+                                <i class="fas fa-check"></i> Mark Attendance Today
+                            </button>
+                            <button class="btn btn-outline" id="view-streak-btn">
+                                <i class="fas fa-calendar"></i> View Streak History
+                            </button>
+                            <button class="btn btn-outline" id="reset-streak-btn">
+                                <i class="fas fa-redo"></i> Reset Streak
+                            </button>
+                        </div>
+                        <div class="attendance-info">
+                            <p><strong>Current Streak:</strong> <span id="current-streak-display">0</span> days</p>
+                            <p><strong>Total Workouts:</strong> <span id="total-workouts-display">0</span></p>
+                        </div>
+                    </div>
+
+                    <div class="member-section">
+                        <h2>Equipment Usage</h2>
+                        <div class="equipment-usage" id="equipment-usage">
+                            <!-- Equipment usage will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Streak History Modal -->
+        <div class="modal" id="streak-history-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Workout Streak History</h2>
+                    <button class="modal-close" data-modal="streak-history-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="streak-history-container">
+                        <!-- Streak history will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Equipment Management Page -->
+        <div class="page" id="equipment-page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Premium Equipment</h1>
+                    <p>State-of-the-art fitness equipment for your workout needs</p>
+                </div>
+                <div class="equipment-detail-general" style="margin-bottom:30px;">
+                    <h2>About Our Premium Equipment</h2>
+                    <p>At FitFlow, we offer a curated selection of premium fitness equipment designed for all workout styles. Our equipment is sourced from top brands, regularly maintained, and includes the latest in cardio, strength, flexibility, and functional training technology. Whether you're a beginner or a seasoned athlete, you'll find the perfect tools to achieve your fitness goals in a safe and motivating environment.</p>
+                </div>
+                <div class="equipment-categories">
+                    <button class="category-btn active" data-category="all">All Equipment</button>
+                    <button class="category-btn" data-category="cardio">Cardio</button>
+                    <button class="category-btn" data-category="strength">Strength</button>
+                    <button class="category-btn" data-category="flexibility">Flexibility</button>
+                    <button class="category-btn" data-category="functional">Functional</button>
+                </div>
+                <div class="equipment-grid" id="equipment-grid">
+                    <!-- Equipment items will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile App Features Page -->
+        <div class="page" id="mobile-features-page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Mobile App Features</h1>
+                    <p>Access your fitness journey on the go</p>
+                </div>
+
+                <div class="mobile-features">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <h3>QR Code Check-in</h3>
+                        <p>Quick check-in with QR codes at the entrance</p>
+                        <button class="btn btn-primary" id="qr-checkin-btn">Check In Now</button>
+                        <div id="qr-code-container" style="margin-top:20px; display:none;"></div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Progress Tracking</h3>
+                        <p>Track your fitness progress with detailed analytics</p>
+                        <button class="btn btn-primary" id="progress-btn">View Progress</button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h3>Smart Notifications</h3>
+                        <p>Get reminders for classes and membership renewals</p>
+                        <button class="btn btn-primary" id="notifications-btn">Manage Alerts</button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Social Features</h3>
+                        <p>Connect with other members and share achievements</p>
+                        <button class="btn btn-primary" id="social-btn">View Community</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login</h2>
+                <button class="modal-close" data-modal="login-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="modal-form" id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Register</h2>
+                <button class="modal-close" data-modal="register-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="modal-form" id="register-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="register-first-name">First Name</label>
+                        <input type="text" id="register-first-name" name="first_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-last-name">Last Name</label>
+                        <input type="text" id="register-last-name" name="last_name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Class Booking Modal -->
+    <div class="modal" id="booking-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Book Class</h2>
+                <button class="modal-close" data-modal="booking-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="class-details" id="booking-class-details">
+                    <!-- Class details will be loaded here -->
+                </div>
+                <button class="btn btn-primary btn-full" id="confirm-booking">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="payment-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Payment</h2>
+                <button class="modal-close" data-modal="payment-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="modal-form" id="payment-form">
+                <div class="payment-summary" id="payment-summary">
+                    <!-- Payment details will be loaded here -->
+                </div>
+                <div class="form-group">
+                    <label for="payment-method">Payment Method</label>
+                    <select id="payment-method" name="payment_method" required>
+                        <option value="credit_card">Credit Card</option>
+                        <option value="debit_card">Debit Card</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="payment-password">Confirm Password</label>
+                    <input type="password" id="payment-password" name="password" placeholder="Enter your password to confirm payment" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Process Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
